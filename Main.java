@@ -1,70 +1,158 @@
-import java.util.Scanner;
+Вот чистый код всех задач в одном файле. Я убрал все лишние текстовые пояснения, оставив только логику выбора и сами алгоритмы.
 
-public class Main {
+Java
+import java.util.*;
+
+public class Assignment2 {
+
     public static void main(String[] args) {
-        Scanner scanner = new Scanner(System.in);
+        Scanner sc = new Scanner(System.in);
+        
+        while (sc.hasNextInt()) {
+            int choice = sc.nextInt();
+            if (choice == 0) break;
 
-        // Task 1: Sum of squares
-        System.out.println("Sum of squares (n=4): " + sumOfSquares(4));
-
-        // Task 2: Sum of array elements
-        int[] arr = {1, 2, 3, 4, 5};
-        System.out.println("Sum of first 3 elements: " + sumArray(arr, 3));
-
-        // Task 3: Sum of powers
-        System.out.println("Sum of powers (b=4, n=3): " + sumOfPowers(4, 3));
-
-        // Task 4: Reverse sequence
-        System.out.println("Enter N followed by N integers to reverse:");
-        if (scanner.hasNextInt()) {
-            int n = scanner.nextInt();
-            reverseSequence(n, scanner);
+            switch (choice) {
+                case 1: solveTask1(sc); break;
+                case 2: solveTask2(sc); break;
+                case 3: solveTask3(sc); break;
+                case 4: solveTask4(sc); break;
+                case 5: solveTask5(sc); break;
+                case 6: solveTask6(sc); break;
+            }
         }
     }
 
-    /**
-     * Task 1: Returns the sum of the squares of the first n positive integers.
-     * Complexity: O(n)
-     * Explanation: The function makes exactly n recursive calls, each performing
-     * a constant time addition and multiplication.
-     */
-    public static int sumOfSquares(int n) {
-        if (n <= 1) return n * n; // Base case
-        return (n * n) + sumOfSquares(n - 1); // Recursive step
+    public static void solveTask1(Scanner sc) {
+        int n = sc.nextInt();
+        ArrayList<ArrayList<Integer>> lines = new ArrayList<>();
+        for (int i = 0; i < n; i++) {
+            int d = sc.nextInt();
+            ArrayList<Integer> line = new ArrayList<>();
+            for (int j = 0; j < d; j++) {
+                line.add(sc.nextInt());
+            }
+            lines.add(line);
+        }
+        int q = sc.nextInt();
+        for (int i = 0; i < q; i++) {
+            int x = sc.nextInt();
+            int y = sc.nextInt();
+            if (x <= lines.size() && y <= lines.get(x - 1).size()) {
+                System.out.println(lines.get(x - 1).get(y - 1));
+            } else {
+                System.out.println("ERROR!");
+            }
+        }
     }
 
-    /**
-     * Task 2: Returns the sum of the first n elements of an array.
-     * Complexity: O(n)
-     * Explanation: The recursion visits each of the first n elements once,
-     * resulting in a linear time complexity relative to n.
-     */
-    public static int sumArray(int[] arr, int n) {
-        if (n <= 0) return 0; // Base case
-        return arr[n - 1] + sumArray(arr, n - 1); // Recursive step
+    public static void solveTask2(Scanner sc) {
+        int n = sc.nextInt();
+        ArrayList<Integer> list = new ArrayList<>();
+        for (int i = 0; i < n; i++) {
+            list.add(sc.nextInt());
+        }
+        int q = sc.nextInt();
+        for (int i = 0; i < q; i++) {
+            String op = sc.next();
+            if (op.equalsIgnoreCase("Insert")) {
+                list.add(sc.nextInt(), sc.nextInt());
+            } else if (op.equalsIgnoreCase("Delete")) {
+                list.remove(sc.nextInt());
+            }
+        }
+        for (int i = 0; i < list.size(); i++) {
+            System.out.print(list.get(i) + (i == list.size() - 1 ? "" : " "));
+        }
+        System.out.println();
     }
 
-    /**
-     * Task 3: Returns the sum of the first n powers of base b (b^0 + ... + b^n).
-     * Complexity: O(n)
-     * Explanation: The function recurses n times. Each level performs a power 
-     * calculation and an addition.
-     */
-    public static int sumOfPowers(int b, int n) {
-        if (n == 0) return 1; // Base case: b^0 = 1
-        return (int) Math.pow(b, n) + sumOfPowers(b, n - 1); // Recursive step
+    public static void solveTask3(Scanner sc) {
+        int n = sc.nextInt();
+        Deque<Integer> shelf = new ArrayDeque<>();
+        for (int i = 0; i < n; i++) {
+            int op = sc.nextInt();
+            if (op == 1) shelf.addFirst(sc.nextInt());
+            else if (op == 2) shelf.addLast(sc.nextInt());
+            else if (op == 3) System.out.println(shelf.pollFirst());
+            else if (op == 4) System.out.println(shelf.pollLast());
+        }
     }
 
-    /**
-     * Task 4: Displays a sequence of N elements in reverse order without arrays or loops.
-     * Complexity: O(N)
-     * Explanation: Each of the N elements is read once and stored in the 
-     * recursion stack, then printed as the stack unwinds.
-     */
-    public static void reverseSequence(int n, Scanner scanner) {
-        if (n <= 0) return; // Base case
-        int val = scanner.nextInt(); // Read input during recursion
-        reverseSequence(n - 1, scanner); // Go deeper to read the next values
-        System.out.print(val + " "); // Print after the recursive call (LIFO)
+    public static void solveTask4(Scanner sc) {
+        int n = sc.nextInt();
+        Stack<Integer> s = new Stack<>();
+        for (int i = 0; i < n; i++) s.push(sc.nextInt());
+        reverse(s);
+        while (!s.isEmpty()) {
+            System.out.print(s.pop() + " ");
+        }
+        System.out.println();
+    }
+
+    private static void reverse(Stack<Integer> s) {
+        if (s.isEmpty()) return;
+        int x = s.pop();
+        reverse(s);
+        insertAtBottom(s, x);
+    }
+
+    private static void insertAtBottom(Stack<Integer> s, int x) {
+        if (s.isEmpty()) {
+            s.push(x);
+            return;
+        }
+        int temp = s.pop();
+        insertAtBottom(s, x);
+        s.push(temp);
+    }
+
+    public static void solveTask5(Scanner sc) {
+        int n = sc.nextInt();
+        Queue<Integer> students = new LinkedList<>();
+        for (int i = 0; i < n; i++) students.add(sc.nextInt());
+        
+        Stack<Integer> samsas = new Stack<>();
+        int[] tempSamsa = new int[n];
+        for (int i = 0; i < n; i++) tempSamsa[i] = sc.nextInt();
+        for (int i = n - 1; i >= 0; i--) samsas.push(tempSamsa[i]);
+
+        int rotations = 0;
+        while (!students.isEmpty() && rotations < students.size()) {
+            if (students.peek().equals(samsas.peek())) {
+                students.poll();
+                samsas.pop();
+                rotations = 0;
+            } else {
+                students.add(students.poll());
+                rotations++;
+            }
+        }
+        System.out.println(students.size());
+    }
+
+    public static void solveTask6(Scanner sc) {
+        int n = sc.nextInt();
+        int[] arr = new int[n];
+        for (int i = 0; i < n; i++) arr[i] = sc.nextInt();
+        
+        for (int i = n / 2 - 1; i >= 0; i--) {
+            minHeapify(arr, n, i);
+        }
+        System.out.println(Arrays.toString(arr));
+    }
+
+    private static void minHeapify(int[] arr, int n, int i) {
+        int smallest = i;
+        int l = 2 * i + 1;
+        int r = 2 * i + 2;
+        if (l < n && arr[l] < arr[smallest]) smallest = l;
+        if (r < n && arr[r] < arr[smallest]) smallest = r;
+        if (smallest != i) {
+            int temp = arr[i];
+            arr[i] = arr[smallest];
+            arr[smallest] = temp;
+            minHeapify(arr, n, smallest);
+        }
     }
 }
